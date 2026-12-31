@@ -16,26 +16,28 @@ export async function Header() {
   const links = LINKED_SECTIONS.filter((blockType) => visibleTypes.has(blockType))
 
   return (
-    <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-      <Wordmark logo={settings.logo} studioName={settings.studioName} />
-      <nav aria-label="Main" className="flex items-center gap-7">
-        <ul className="hidden gap-7 md:flex">
-          {links.map((blockType) => (
-            <li key={blockType}>
-              <Link
-                href={`/#${sectionAnchors[blockType]}`}
-                prefetch={false}
-                className="inline-flex min-h-11 items-center hover:text-accent"
-              >
-                {sectionLabels[blockType]}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        {visibleTypes.has('contact') && (
-          <ButtonLink href={`/#${sectionAnchors.contact}`}>{sectionLabels.contact}</ButtonLink>
-        )}
-      </nav>
+    <header className="sticky top-0 z-20 bg-canvas/90 backdrop-blur-md">
+      <div className="page-width flex items-center justify-between gap-4 py-3">
+        <Wordmark logo={settings.logo} studioName={settings.studioName} />
+        <nav aria-label="Main" className="flex items-center gap-7">
+          <ul className="hidden gap-7 md:flex">
+            {links.map((blockType) => (
+              <li key={blockType}>
+                <Link
+                  href={`/#${sectionAnchors[blockType]}`}
+                  prefetch={false}
+                  className="inline-flex min-h-11 items-center text-lg hover:text-accent"
+                >
+                  {sectionLabels[blockType]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {visibleTypes.has('contact') && (
+            <ButtonLink href={`/#${sectionAnchors.contact}`}>{sectionLabels.contact}</ButtonLink>
+          )}
+        </nav>
+      </div>
     </header>
   )
 }

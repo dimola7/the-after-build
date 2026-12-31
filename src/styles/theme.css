@@ -14,16 +14,21 @@
   --site-surface: #fffdf9;
   --site-ink: #16161a;
   --site-muted: #595650;
-  --site-line: #dbd5ca;
+  --site-line: #d0c9bc;
   --site-accent: #2b4bff;
   --site-accent-strong: #1a34d1;
   --site-on-accent: #ffffff;
   --site-warning: #b3360f;
+  /* Faint lines of the blueprint grid behind some sections */
+  --site-grid: rgb(43 75 255 / 0.09);
 
   /* The "before" state */
   --site-draft-surface: #ebe7df;
   --site-draft-line: #a39d92;
   --site-draft-ink: #66615a;
+
+  /* Depth */
+  --site-shadow-raised: 0 2.5rem 5rem -1.5rem rgb(22 22 26 / 0.38);
 
   /* Fonts */
   --site-font-heading: var(--loaded-font-heading, ui-sans-serif), system-ui, sans-serif;
@@ -48,6 +53,9 @@
   --site-accent: #93a3ff;
   --site-accent-strong: #b4bfff;
   --site-on-accent: #16161a;
+  --site-draft-line: #7c776e;
+  --site-draft-ink: #b8b3a9;
+  --site-grid: rgb(147 163 255 / 0.1);
 }
 
 .theme-accent {

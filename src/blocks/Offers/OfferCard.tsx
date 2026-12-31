@@ -6,17 +6,19 @@ export function OfferCard({ name, priceLabel, timeline, included, featured }: Of
 
   return (
     <li
-      className={`flex flex-col rounded-card border-2 bg-surface p-6 text-ink sm:p-8 ${colourClasses}`}
+      className={`reveal flex flex-col rounded-card border-2 bg-surface p-6 text-ink sm:p-10 ${colourClasses}`}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="text-lg font-semibold">{name}</h3>
-        {timeline && <p className="text-right font-mono text-sm text-muted">{timeline}</p>}
+        <h3 className="text-xl font-semibold">{name}</h3>
+        {timeline && (
+          <p className="text-right font-mono text-sm text-muted sm:text-base">{timeline}</p>
+        )}
       </div>
-      <p className="mt-6 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+      <p className="mt-6 font-heading text-4xl font-extrabold tracking-tight text-balance xl:text-[2.75rem]">
         {priceLabel}
       </p>
       {included && included.length > 0 && (
-        <ul className="mt-6 space-y-3 border-t border-line pt-6">
+        <ul className="mt-8 space-y-4 border-t border-line pt-8 text-lg">
           {included.map(({ id, item }) => (
             <li key={id} className="flex gap-3">
               <CheckIcon />

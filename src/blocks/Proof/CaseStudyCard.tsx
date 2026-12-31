@@ -33,17 +33,17 @@ export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
   ]
 
   return (
-    <li>
-      <article className="rounded-card border-2 border-ink bg-surface p-6 sm:p-8">
+    <li className="reveal">
+      <article className="rounded-card border-2 border-ink bg-surface p-6 sm:p-10">
         {caseStudy.isDemoProject && (
           <p className="mb-4 inline-block rounded-control border border-ink px-2 py-0.5 text-sm font-semibold">
             Demo project
           </p>
         )}
-        <h3 className="font-heading text-2xl font-bold">{title}</h3>
-        <p className="mt-1 text-muted">{clientType}</p>
+        <h3 className="font-heading text-3xl font-bold">{title}</h3>
+        <p className="mt-1 text-lg text-muted">{clientType}</p>
 
-        <dl className="mt-6 space-y-4">
+        <dl className="mt-8 space-y-5 text-lg">
           {story.map(({ label, text }) => (
             <div key={label}>
               <dt className="font-semibold">{label}</dt>
