@@ -677,6 +677,10 @@ export interface HeroSection {
  */
 export interface ProblemSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -697,6 +701,10 @@ export interface ProblemSection {
  */
 export interface HowItWorksSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -720,6 +728,10 @@ export interface HowItWorksSection {
  */
 export interface OffersSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -735,6 +747,10 @@ export interface OffersSection {
  */
 export interface ProofSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -750,6 +766,10 @@ export interface ProofSection {
  */
 export interface WhoWeAreSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -765,6 +785,10 @@ export interface WhoWeAreSection {
  */
 export interface FaqSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -780,6 +804,10 @@ export interface FaqSection {
  */
 export interface ContactSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -887,6 +915,7 @@ export interface HeroSectionSelect<T extends boolean = true> {
  */
 export interface ProblemSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   problems?:
@@ -905,6 +934,7 @@ export interface ProblemSectionSelect<T extends boolean = true> {
  */
 export interface HowItWorksSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   steps?:
@@ -923,6 +953,7 @@ export interface HowItWorksSectionSelect<T extends boolean = true> {
  */
 export interface OffersSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   id?: T;
@@ -934,6 +965,7 @@ export interface OffersSectionSelect<T extends boolean = true> {
  */
 export interface ProofSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   id?: T;
@@ -945,6 +977,7 @@ export interface ProofSectionSelect<T extends boolean = true> {
  */
 export interface WhoWeAreSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   id?: T;
@@ -956,6 +989,7 @@ export interface WhoWeAreSectionSelect<T extends boolean = true> {
  */
 export interface FaqSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   id?: T;
@@ -967,6 +1001,7 @@ export interface FaqSectionSelect<T extends boolean = true> {
  */
 export interface ContactSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   submitButtonText?: T;

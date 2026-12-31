@@ -1,7 +1,7 @@
 import type { Block } from 'payload'
 
 import { sectionLabels } from '@/blocks/sectionLabels'
-import { headingField, introField, visibleField } from '@/fields/section'
+import { headingField, introField, labelField, visibleField } from '@/fields/section'
 
 export const HowItWorksBlock: Block = {
   slug: 'howItWorks',
@@ -10,6 +10,7 @@ export const HowItWorksBlock: Block = {
   admin: { disableBlockName: true },
   fields: [
     visibleField,
+    labelField,
     headingField,
     introField,
     {
