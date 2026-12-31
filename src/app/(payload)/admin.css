@@ -27,9 +27,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: var(--site-radius-control);
+  /* Payload's header gives the icon a small fixed box, so match its size. */
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
   background: var(--site-accent);
   color: var(--site-on-accent);
   font-weight: 700;

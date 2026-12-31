@@ -325,6 +325,9 @@ export interface ContactSubmission {
 export interface User {
   id: number;
   name: string;
+  /**
+   * The very first account always becomes Super admin.
+   */
   role: 'superAdmin' | 'admin';
   updatedAt: string;
   createdAt: string;

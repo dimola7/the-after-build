@@ -63,7 +63,10 @@ export const Users: CollectionConfig = {
       options: ROLES.map((role) => ({ value: role, label: roleLabels[role] })),
       access: { create: superAdminOnlyField, update: superAdminOnlyField },
       hooks: { beforeValidate: [makeFirstUserSuperAdmin] },
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        description: 'The very first account always becomes Super admin.',
+      },
     },
   ],
 }
