@@ -2,6 +2,7 @@ import type { GlobalConfig, Tab } from 'payload'
 
 import { contentGlobalAccess } from '@/access/content'
 import { validateWebAddress } from '@/fields/link'
+import { contentGlobalHooks } from '@/hooks/revalidateWebsite'
 
 const studioTab: Tab = {
   label: 'Studio',
@@ -75,6 +76,7 @@ export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site settings',
   access: contentGlobalAccess,
+  hooks: contentGlobalHooks,
   admin: { group: 'Settings' },
   fields: [{ type: 'tabs', tabs: [studioTab, contactTab, seoTab] }],
 }

@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url'
 
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
@@ -16,6 +15,7 @@ import { Media } from './collections/Media'
 import { Offers } from './collections/Offers'
 import { Team } from './collections/Team'
 import { Users } from './collections/Users'
+import { richTextEditor } from './fields/richText'
 import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
 import { requireEnv } from './lib/env'
@@ -48,7 +48,7 @@ export default buildConfig({
   // The order here is the order in the admin sidebar.
   globals: [HomePage, SiteSettings],
   collections: [Offers, CaseStudies, Team, Faqs, LegalPages, Media, ContactSubmissions, Users],
-  editor: lexicalEditor(),
+  editor: richTextEditor,
   // Nothing uses GraphQL, so don't expose it.
   graphQL: { disable: true },
   typescript: { outputFile: path.resolve(sourceDirectory, 'payload-types.ts') },
