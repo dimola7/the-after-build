@@ -1,0 +1,69 @@
+/*
+ * Light branding for the admin panel, using the site's design tokens
+ * (src/styles/theme.css). Only our own classes, plain Payload colour variables
+ * and Payload's button class are touched, so upgrades stay easy.
+ */
+:root {
+  /* Payload uses its "success" colours for focus rings and highlights. */
+  --theme-success-500: var(--site-accent);
+}
+
+.btn--style-primary {
+  --bg-color: var(--site-accent);
+  --hover-bg: var(--site-accent-strong);
+  --color: var(--site-on-accent);
+  --hover-color: var(--site-on-accent);
+}
+
+.admin-logo {
+  font-family: var(--site-font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--theme-text);
+}
+
+.admin-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--site-radius-control);
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font-weight: 700;
+}
+
+.admin-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.admin-card {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--site-radius-card);
+  background: var(--theme-elevation-0);
+}
+
+.admin-card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.admin-card ul {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--theme-elevation-100);
+}
