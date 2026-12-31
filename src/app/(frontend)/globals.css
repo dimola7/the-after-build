@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+@import '../../styles/theme.css';
+
+/* Maps the design tokens in theme.css to Tailwind class names. */
+@theme inline {
+  --color-canvas: var(--site-canvas);
+  --color-surface: var(--site-surface);
+  --color-ink: var(--site-ink);
+  --color-muted: var(--site-muted);
+  --color-line: var(--site-line);
+  --color-accent: var(--site-accent);
+  --color-accent-strong: var(--site-accent-strong);
+  --color-on-accent: var(--site-on-accent);
+
+  --font-heading: var(--site-font-heading);
+  --font-body: var(--site-font-body);
+
+  --radius-control: var(--site-radius-control);
+  --radius-card: var(--site-radius-card);
+}

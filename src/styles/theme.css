@@ -1,0 +1,27 @@
+/*
+ * The site's design tokens. To restyle the whole site, change this file only.
+ *
+ * Tailwind classes (bg-canvas, text-ink, rounded-card...) are mapped to these
+ * in src/app/(frontend)/globals.css. The admin panel uses the same tokens.
+ *
+ * This is a neutral placeholder theme until the brand is decided.
+ */
+:root {
+  /* Colours */
+  --site-canvas: #f7f7f8;
+  --site-surface: #ffffff;
+  --site-ink: #18181b;
+  --site-muted: #52525b;
+  --site-line: #dcdce0;
+  --site-accent: #1f4b99;
+  --site-accent-strong: #173a78;
+  --site-on-accent: #ffffff;
+
+  /* Fonts */
+  --site-font-heading: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --site-font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Corner radii */
+  --site-radius-control: 0.5rem;
+  --site-radius-card: 0.75rem;
+}
