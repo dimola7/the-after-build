@@ -16,7 +16,7 @@ export async function Header() {
   const links = LINKED_SECTIONS.filter((blockType) => visibleTypes.has(blockType))
 
   return (
-    <header className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4 sm:px-8">
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
       <Wordmark logo={settings.logo} studioName={settings.studioName} />
       <nav aria-label="Main" className="flex items-center gap-7">
         <ul className="hidden gap-7 md:flex">

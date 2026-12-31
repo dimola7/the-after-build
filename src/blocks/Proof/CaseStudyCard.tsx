@@ -3,16 +3,21 @@ import type { CaseStudy } from '@/payload-types'
 
 const HALF_WIDTH_IMAGE = '(min-width: 1024px) 360px, 50vw'
 
-type LabelledImageProps = { label: string; image: CaseStudy['beforeImage'] }
+type LabelledImageProps = {
+  label: string
+  image: CaseStudy['beforeImage']
+  /** Dashed for the rough "before", solid for the finished "after". */
+  borderClasses: string
+}
 
-function LabelledImage({ label, image }: LabelledImageProps) {
+function LabelledImage({ label, image, borderClasses }: LabelledImageProps) {
   if (!image) return null
   return (
     <figure>
       <MediaImage
         image={image}
         sizes={HALF_WIDTH_IMAGE}
-        className="w-full rounded-control border border-line"
+        className={`w-full rounded-control border-2 ${borderClasses}`}
       />
       <figcaption className="mt-2 text-sm text-muted">{label}</figcaption>
     </figure>
@@ -29,13 +34,13 @@ export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
 
   return (
     <li>
-      <article className="rounded-card border border-line bg-surface p-6 sm:p-8">
+      <article className="rounded-card border-2 border-ink bg-surface p-6 sm:p-8">
         {caseStudy.isDemoProject && (
           <p className="mb-4 inline-block rounded-control border border-ink px-2 py-0.5 text-sm font-semibold">
             Demo project
           </p>
         )}
-        <h3 className="font-heading text-xl font-semibold">{title}</h3>
+        <h3 className="font-heading text-2xl font-bold">{title}</h3>
         <p className="mt-1 text-muted">{clientType}</p>
 
         <dl className="mt-6 space-y-4">
@@ -49,8 +54,12 @@ export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
 
         {(caseStudy.beforeImage || caseStudy.afterImage) && (
           <div className="mt-6 grid grid-cols-2 gap-4">
-            <LabelledImage label="Before" image={caseStudy.beforeImage} />
-            <LabelledImage label="After" image={caseStudy.afterImage} />
+            <LabelledImage
+              label="Before"
+              image={caseStudy.beforeImage}
+              borderClasses="border-dashed border-draft-line"
+            />
+            <LabelledImage label="After" image={caseStudy.afterImage} borderClasses="border-ink" />
           </div>
         )}
 

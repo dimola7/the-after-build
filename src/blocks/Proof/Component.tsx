@@ -1,14 +1,13 @@
-import { sectionAnchors } from '@/blocks/sectionAnchors'
 import { Section } from '@/components/Section'
 import type { CaseStudy, ProofSection } from '@/payload-types'
 
 import { CaseStudyCard } from './CaseStudyCard'
 
-type ProofProps = { section: ProofSection; caseStudies: CaseStudy[] }
+type ProofProps = { section: ProofSection; number: number; caseStudies: CaseStudy[] }
 
-export function Proof({ section, caseStudies }: ProofProps) {
+export function Proof({ section, number, caseStudies }: ProofProps) {
   return (
-    <Section anchor={sectionAnchors.proof} heading={section.heading} intro={section.intro}>
+    <Section section={section} number={number}>
       <ul className="grid gap-6">
         {caseStudies.map((caseStudy) => (
           <CaseStudyCard key={caseStudy.id} caseStudy={caseStudy} />

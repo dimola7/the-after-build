@@ -1,8 +1,16 @@
-import { sectionAnchors } from '@/blocks/sectionAnchors'
 import { Section } from '@/components/Section'
 import type { ContactSection } from '@/payload-types'
 
-/** The contact form is added here in the next phase. */
-export function Contact({ heading, intro }: ContactSection) {
-  return <Section anchor={sectionAnchors.contact} heading={heading} intro={intro} />
+type ContactProps = { section: ContactSection; number: number }
+
+/** The contact form is added here in the next phase, beside the heading. */
+export function Contact({ section, number }: ContactProps) {
+  return (
+    <Section
+      section={section}
+      number={number}
+      layout="split"
+      className="theme-ink bg-canvas text-ink"
+    />
+  )
 }

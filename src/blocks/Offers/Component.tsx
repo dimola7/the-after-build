@@ -1,15 +1,14 @@
-import { sectionAnchors } from '@/blocks/sectionAnchors'
 import { Section } from '@/components/Section'
 import type { Offer, OffersSection } from '@/payload-types'
 
 import { OfferCard } from './OfferCard'
 
-type OffersProps = { section: OffersSection; offers: Offer[] }
+type OffersProps = { section: OffersSection; number: number; offers: Offer[] }
 
-export function Offers({ section, offers }: OffersProps) {
+export function Offers({ section, number, offers }: OffersProps) {
   return (
-    <Section anchor={sectionAnchors.offers} heading={section.heading} intro={section.intro}>
-      <ul className="grid gap-5 sm:grid-cols-2">
+    <Section section={section} number={number}>
+      <ul className="grid gap-5 md:grid-cols-2">
         {offers.map((offer) => (
           <OfferCard key={offer.id} {...offer} />
         ))}

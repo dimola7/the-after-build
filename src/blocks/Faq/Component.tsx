@@ -1,16 +1,15 @@
-import { sectionAnchors } from '@/blocks/sectionAnchors'
 import { Section } from '@/components/Section'
 import type { Faq as FaqItem, FaqSection } from '@/payload-types'
 
-type FaqProps = { section: FaqSection; faqs: FaqItem[] }
+type FaqProps = { section: FaqSection; number: number; faqs: FaqItem[] }
 
-export function Faq({ section, faqs }: FaqProps) {
+export function Faq({ section, number, faqs }: FaqProps) {
   return (
-    <Section anchor={sectionAnchors.faq} heading={section.heading} intro={section.intro}>
-      <div className="divide-y divide-line border-y border-line">
+    <Section section={section} number={number} layout="split" className="border-t border-line">
+      <div className="divide-y divide-line border-y-2 border-ink">
         {faqs.map((faq) => (
           <details key={faq.id} className="group">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
               {faq.question}
               <span
                 aria-hidden="true"

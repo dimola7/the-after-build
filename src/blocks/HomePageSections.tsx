@@ -1,3 +1,4 @@
+import type { NumberedSection } from '@/components/Section'
 import type { HomePageContent } from '@/lib/content'
 
 import { Contact } from './Contact/Component'
@@ -7,35 +8,47 @@ import { HowItWorks } from './HowItWorks/Component'
 import { Offers } from './Offers/Component'
 import { Problem } from './Problem/Component'
 import { Proof } from './Proof/Component'
-import type { HomePageSection } from './sectionLabels'
 import { WhoWeAre } from './WhoWeAre/Component'
 
-type SectionByTypeProps = { section: HomePageSection; content: HomePageContent }
+type SectionByTypeProps = {
+  section: NumberedSection
+  number: number
+  content: HomePageContent
+}
 
-function SectionByType({ section, content }: SectionByTypeProps) {
+function SectionByType({ section, number, content }: SectionByTypeProps) {
   switch (section.blockType) {
-    case 'hero':
-      return <Hero {...section} />
     case 'problem':
-      return <Problem {...section} />
+      return <Problem section={section} number={number} />
     case 'howItWorks':
-      return <HowItWorks {...section} />
+      return <HowItWorks section={section} number={number} />
     case 'offers':
-      return <Offers section={section} offers={content.offers} />
+      return <Offers section={section} number={number} offers={content.offers} />
     case 'proof':
-      return <Proof section={section} caseStudies={content.caseStudies} />
+      return <Proof section={section} number={number} caseStudies={content.caseStudies} />
     case 'whoWeAre':
-      return <WhoWeAre section={section} team={content.team} />
+      return <WhoWeAre section={section} number={number} team={content.team} />
     case 'faq':
-      return <Faq section={section} faqs={content.faqs} />
+      return <Faq section={section} number={number} faqs={content.faqs} />
     case 'contact':
-      return <Contact {...section} />
+      return <Contact section={section} number={number} />
   }
 }
 
-/** Shows the home page sections in the order set in the admin. */
+/** Shows the home page sections in the order set in the admin, numbering all but the hero. */
 export function HomePageSections({ content }: { content: HomePageContent }) {
-  return content.sections.map((section) => (
-    <SectionByType key={section.id} section={section} content={content} />
-  ))
+  const numberedSections = content.sections.filter((section) => section.blockType !== 'hero')
+
+  return content.sections.map((section) =>
+    section.blockType === 'hero' ? (
+      <Hero key={section.id} section={section} />
+    ) : (
+      <SectionByType
+        key={section.id}
+        section={section}
+        number={numberedSections.indexOf(section) + 1}
+        content={content}
+      />
+    ),
+  )
 }

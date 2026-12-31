@@ -1,15 +1,21 @@
-import { sectionAnchors } from '@/blocks/sectionAnchors'
 import { Section } from '@/components/Section'
 import type { ProblemSection } from '@/payload-types'
 
-export function Problem({ heading, intro, problems }: ProblemSection) {
+import { ErrorCard } from './ErrorCard'
+
+type ProblemProps = { section: ProblemSection; number: number }
+
+export function Problem({ section, number }: ProblemProps) {
+  const { problems } = section
+  // With an odd number of cards, a wide first card avoids a gap at the end of the grid.
+  const firstCardClasses = problems.length % 2 === 1 ? 'sm:first:col-span-2' : ''
+
   return (
-    <Section anchor={sectionAnchors.problem} heading={heading} intro={intro}>
-      <ul className="divide-y divide-line border-y border-line">
+    <Section section={section} number={number} layout="split" className="bg-draft-surface">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {problems.map((problem) => (
-          <li key={problem.id} className="grid gap-1 py-5 sm:grid-cols-[1fr_1.5fr] sm:gap-8">
-            <h3 className="font-heading text-lg font-semibold">{problem.title}</h3>
-            {problem.description && <p className="text-muted">{problem.description}</p>}
+          <li key={problem.id} className={firstCardClasses}>
+            <ErrorCard title={problem.title} description={problem.description} />
           </li>
         ))}
       </ul>
