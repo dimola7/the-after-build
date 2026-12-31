@@ -18,3 +18,57 @@
   --radius-control: var(--site-radius-control);
   --radius-card: var(--site-radius-card);
 }
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+
+  /* The skip link moves focus here, where an outline around the whole page would be noise. */
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .text-link {
+    @apply inline-flex min-h-11 items-center underline underline-offset-4 hover:text-accent;
+  }
+
+  /* Hidden until someone reaches it with the Tab key. */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-control focus:bg-surface focus:px-4 focus:py-3;
+  }
+
+  /* Text written in the admin's editor, so it has no class names of its own. */
+  .rich-text {
+    @apply mt-8 space-y-4;
+
+    h2 {
+      @apply mt-10 font-heading text-2xl font-bold;
+    }
+
+    h3 {
+      @apply mt-8 font-heading text-xl font-semibold;
+    }
+
+    ul {
+      @apply list-disc space-y-2 pl-6;
+    }
+
+    ol {
+      @apply list-decimal space-y-2 pl-6;
+    }
+
+    a {
+      @apply underline underline-offset-4 hover:text-accent;
+    }
+  }
+}
