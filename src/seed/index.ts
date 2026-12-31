@@ -1,5 +1,5 @@
 /**
- * Fills an empty database with starter content: `pnpm seed`.
+ * Fills an empty database with starter content: `npm run seed`.
  *
  * Safe to run again. Anything that already has content is left alone, so it
  * never overwrites edits made in the admin.

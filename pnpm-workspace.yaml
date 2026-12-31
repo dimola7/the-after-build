@@ -1,5 +1,0 @@
-# Packages allowed to run install scripts (pnpm blocks them by default).
-allowBuilds:
-  esbuild: true
-  sharp: true
-  unrs-resolver: true
