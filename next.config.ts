@@ -8,6 +8,10 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    loader: 'custom',
+    loaderFile: './src/lib/imageLoader.ts',
+  },
   experimental: {
     // Each build worker opens its own database pool. One worker keeps the
     // build within Supabase's connection limit.
