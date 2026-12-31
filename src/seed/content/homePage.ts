@@ -60,8 +60,16 @@ export function buildHomePageSections(privacyPageId: number): HomePageSection[] 
       intro: 'Start with a health check, or tell us what you need.',
     },
     { blockType: 'proof', visible: true, heading: 'Recent work' },
-    { blockType: 'whoWeAre', visible: true, heading: 'Who we are' },
+    // Switched off until the team members have a bio.
+    { blockType: 'whoWeAre', visible: false, heading: 'Who we are' },
     { blockType: 'faq', visible: true, heading: 'Common questions' },
+    {
+      blockType: 'callToAction',
+      visible: true,
+      heading: 'Start with a health check',
+      intro: 'In one week you get a clear list of what to fix, and a fixed price for fixing it.',
+      primaryButton: { text: 'Get a health check', link: '#contact' },
+    },
     {
       blockType: 'contact',
       visible: true,

@@ -11,5 +11,6 @@ export const sectionLabels: Record<HomePageSection['blockType'], string> = {
   proof: 'Proof',
   whoWeAre: 'Who we are',
   faq: 'FAQ',
+  callToAction: 'Call to action',
   contact: 'Contact',
 }

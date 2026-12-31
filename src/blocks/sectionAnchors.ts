@@ -9,5 +9,6 @@ export const sectionAnchors: Record<HomePageSection['blockType'], string> = {
   proof: 'proof',
   whoWeAre: 'who-we-are',
   faq: 'faq',
+  callToAction: 'start',
   contact: 'contact',
 }
