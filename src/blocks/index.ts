@@ -1,5 +1,6 @@
 import type { Block } from 'payload'
 
+import { CallToActionBlock } from './CallToAction/config'
 import { ContactBlock } from './Contact/config'
 import { FaqBlock } from './Faq/config'
 import { HeroBlock } from './Hero/config'
@@ -18,5 +19,6 @@ export const homePageBlocks: Block[] = [
   ProofBlock,
   WhoWeAreBlock,
   FaqBlock,
+  CallToActionBlock,
   ContactBlock,
 ]

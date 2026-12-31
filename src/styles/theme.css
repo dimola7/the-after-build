@@ -1,27 +1,70 @@
 /*
  * The site's design tokens. To restyle the whole site, change this file only.
+ * (Font files are chosen next door, in fonts.ts, because Next.js loads them.)
  *
  * Tailwind classes (bg-canvas, text-ink, rounded-card...) are mapped to these
  * in src/app/(frontend)/globals.css. The admin panel uses the same tokens.
  *
- * This is a neutral placeholder theme until the brand is decided.
+ * The visual idea: dashed outlines and grey "draft" colours mean the rough
+ * first build. Solid shapes and the accent colour mean the finished one.
  */
 :root {
   /* Colours */
-  --site-canvas: #f7f7f8;
-  --site-surface: #ffffff;
-  --site-ink: #18181b;
-  --site-muted: #52525b;
-  --site-line: #dcdce0;
-  --site-accent: #1f4b99;
-  --site-accent-strong: #173a78;
+  --site-canvas: #f6f3ee;
+  --site-surface: #fffdf9;
+  --site-ink: #16161a;
+  --site-muted: #595650;
+  --site-line: #d0c9bc;
+  --site-accent: #2b4bff;
+  --site-accent-strong: #1a34d1;
   --site-on-accent: #ffffff;
+  --site-warning: #b3360f;
+  /* Faint lines of the blueprint grid behind some sections */
+  --site-grid: rgb(43 75 255 / 0.09);
+
+  /* The "before" state */
+  --site-draft-surface: #ebe7df;
+  --site-draft-line: #a39d92;
+  --site-draft-ink: #66615a;
+
+  /* Depth */
+  --site-shadow-raised: 0 2.5rem 5rem -1.5rem rgb(22 22 26 / 0.38);
 
   /* Fonts */
-  --site-font-heading: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --site-font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --site-font-heading: var(--loaded-font-heading, ui-sans-serif), system-ui, sans-serif;
+  --site-font-body: var(--loaded-font-body, ui-sans-serif), system-ui, sans-serif;
+  --site-font-mono: var(--loaded-font-mono, ui-monospace), monospace;
 
   /* Corner radii */
-  --site-radius-control: 0.5rem;
+  --site-radius-control: 0.375rem;
   --site-radius-card: 0.75rem;
+}
+
+/*
+ * Coloured areas. Everything inside keeps using the same class names
+ * (text-ink, border-line...) and picks up these colours instead.
+ */
+.theme-ink {
+  --site-canvas: #16161a;
+  --site-surface: #202026;
+  --site-ink: #f6f3ee;
+  --site-muted: #b8b3a9;
+  --site-line: #3b3b44;
+  --site-accent: #93a3ff;
+  --site-accent-strong: #b4bfff;
+  --site-on-accent: #16161a;
+  --site-draft-line: #7c776e;
+  --site-draft-ink: #b8b3a9;
+  --site-grid: rgb(147 163 255 / 0.1);
+}
+
+.theme-accent {
+  --site-canvas: #2b4bff;
+  --site-surface: #2b4bff;
+  --site-ink: #ffffff;
+  --site-muted: #e6eaff;
+  --site-line: #7f92ff;
+  --site-accent: #ffffff;
+  --site-accent-strong: #e6eaff;
+  --site-on-accent: #2b4bff;
 }

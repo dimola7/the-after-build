@@ -325,6 +325,9 @@ export interface ContactSubmission {
 export interface User {
   id: number;
   name: string;
+  /**
+   * The very first account always becomes Super admin.
+   */
   role: 'superAdmin' | 'admin';
   updatedAt: string;
   createdAt: string;
@@ -641,6 +644,7 @@ export interface HomePage {
         | ProofSection
         | WhoWeAreSection
         | FaqSection
+        | CallToActionSection
         | ContactSection
       )[]
     | null;
@@ -674,6 +678,10 @@ export interface HeroSection {
  */
 export interface ProblemSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -694,6 +702,10 @@ export interface ProblemSection {
  */
 export interface HowItWorksSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -717,6 +729,10 @@ export interface HowItWorksSection {
  */
 export interface OffersSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -732,6 +748,10 @@ export interface OffersSection {
  */
 export interface ProofSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -747,6 +767,10 @@ export interface ProofSection {
  */
 export interface WhoWeAreSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -762,6 +786,10 @@ export interface WhoWeAreSection {
  */
 export interface FaqSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -773,10 +801,36 @@ export interface FaqSection {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CallToActionSection".
+ */
+export interface CallToActionSection {
+  visible?: boolean | null;
+  heading: string;
+  /**
+   * Optional short text under the heading.
+   */
+  intro?: string | null;
+  primaryButton: {
+    text: string;
+    /**
+     * For example #contact, or a full https:// address.
+     */
+    link: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'callToAction';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ContactSection".
  */
 export interface ContactSection {
   visible?: boolean | null;
+  /**
+   * Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.
+   */
+  label?: string | null;
   heading: string;
   /**
    * Optional short text under the heading.
@@ -853,6 +907,7 @@ export interface HomePageSelect<T extends boolean = true> {
         proof?: T | ProofSectionSelect<T>;
         whoWeAre?: T | WhoWeAreSectionSelect<T>;
         faq?: T | FaqSectionSelect<T>;
+        callToAction?: T | CallToActionSectionSelect<T>;
         contact?: T | ContactSectionSelect<T>;
       };
   _status?: T;
@@ -884,6 +939,7 @@ export interface HeroSectionSelect<T extends boolean = true> {
  */
 export interface ProblemSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   problems?:
@@ -902,6 +958,7 @@ export interface ProblemSectionSelect<T extends boolean = true> {
  */
 export interface HowItWorksSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   steps?:
@@ -920,6 +977,7 @@ export interface HowItWorksSectionSelect<T extends boolean = true> {
  */
 export interface OffersSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   id?: T;
@@ -931,6 +989,7 @@ export interface OffersSectionSelect<T extends boolean = true> {
  */
 export interface ProofSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   id?: T;
@@ -942,6 +1001,7 @@ export interface ProofSectionSelect<T extends boolean = true> {
  */
 export interface WhoWeAreSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   id?: T;
@@ -953,8 +1013,26 @@ export interface WhoWeAreSectionSelect<T extends boolean = true> {
  */
 export interface FaqSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CallToActionSection_select".
+ */
+export interface CallToActionSectionSelect<T extends boolean = true> {
+  visible?: T;
+  heading?: T;
+  intro?: T;
+  primaryButton?:
+    | T
+    | {
+        text?: T;
+        link?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -964,6 +1042,7 @@ export interface FaqSectionSelect<T extends boolean = true> {
  */
 export interface ContactSectionSelect<T extends boolean = true> {
   visible?: T;
+  label?: T;
   heading?: T;
   intro?: T;
   submitButtonText?: T;

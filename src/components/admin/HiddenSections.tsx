@@ -2,18 +2,33 @@ import Link from 'next/link'
 import type { Payload } from 'payload'
 
 import { sectionLabels } from '@/blocks/sectionLabels'
-import { getHiddenSections } from '@/lib/hiddenSections'
+import { getHiddenSections } from '@/lib/sectionVisibility'
+
+type ListCollection = 'offers' | 'case-studies' | 'team' | 'faqs'
+
+async function countPublished(payload: Payload, collection: ListCollection): Promise<number> {
+  const { totalDocs } = await payload.count({
+    collection,
+    where: { _status: { equals: 'published' } },
+  })
+  return totalDocs
+}
 
 /** Lists what visitors can't see on the published home page, and why. */
 export async function HiddenSections({ payload }: { payload: Payload }) {
-  const [homePage, publishedCaseStudies] = await Promise.all([
+  const [homePage, offers, proof, whoWeAre, faq] = await Promise.all([
     payload.findGlobal({ slug: 'home-page', depth: 0 }),
-    payload.count({ collection: 'case-studies', where: { _status: { equals: 'published' } } }),
+    countPublished(payload, 'offers'),
+    countPublished(payload, 'case-studies'),
+    countPublished(payload, 'team'),
+    countPublished(payload, 'faqs'),
   ])
-  const hiddenSections = getHiddenSections(
-    homePage.sections ?? [],
-    publishedCaseStudies.totalDocs > 0,
-  )
+  const hiddenSections = getHiddenSections(homePage.sections ?? [], {
+    offers,
+    proof,
+    whoWeAre,
+    faq,
+  })
 
   return (
     <section className="admin-card">

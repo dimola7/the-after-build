@@ -11,10 +11,181 @@
   --color-accent: var(--site-accent);
   --color-accent-strong: var(--site-accent-strong);
   --color-on-accent: var(--site-on-accent);
+  --color-warning: var(--site-warning);
+  --color-draft-surface: var(--site-draft-surface);
+  --color-draft-line: var(--site-draft-line);
+  --color-draft-ink: var(--site-draft-ink);
 
   --font-heading: var(--site-font-heading);
   --font-body: var(--site-font-body);
+  --font-mono: var(--site-font-mono);
 
   --radius-control: var(--site-radius-control);
   --radius-card: var(--site-radius-card);
+
+  --shadow-raised: var(--site-shadow-raised);
+}
+
+@layer base {
+  html {
+    /* Keeps headings clear of the sticky header after jumping to a section. */
+    scroll-padding-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+
+  /* The skip link moves focus here, where an outline around the whole page would be noise. */
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .page-width {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-heading {
+    @apply font-heading text-[2.625rem] leading-none font-extrabold tracking-tight text-balance sm:text-6xl;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center underline underline-offset-4 hover:text-accent;
+  }
+
+  /* Hidden until someone reaches it with the Tab key. */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-control focus:bg-surface focus:px-4 focus:py-3;
+  }
+
+  /* Text written in the admin's editor, so it has no class names of its own. */
+  .rich-text {
+    @apply mt-8 space-y-4 text-lg;
+
+    h2 {
+      @apply mt-10 font-heading text-2xl font-bold;
+    }
+
+    h3 {
+      @apply mt-8 font-heading text-xl font-semibold;
+    }
+
+    ul {
+      @apply list-disc space-y-2 pl-6;
+    }
+
+    ol {
+      @apply list-decimal space-y-2 pl-6;
+    }
+
+    a {
+      @apply underline underline-offset-4 hover:text-accent;
+    }
+  }
+
+  /* A blueprint grid that fades out towards the bottom. Use on two sections at most. */
+  .blueprint {
+    @apply relative isolate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(var(--site-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--site-grid) 1px, transparent 1px);
+      background-size: 2.5rem 2.5rem;
+      mask-image: linear-gradient(black 40%, transparent);
+    }
+  }
+
+  /*
+   * Slides content up as it scrolls into view. It doesn't fade, because text
+   * would stay faint when someone stops scrolling halfway. Needs no JavaScript:
+   * browsers without scroll-driven animations simply show the content.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: rise-in ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  /*
+   * The hero's before/after picture. --split is where the divider sits: the
+   * rough screen shows to its left and the finished screen to its right.
+   */
+  .before-after-rough {
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  }
+
+  .before-after-finished {
+    clip-path: inset(0 0 0 var(--split));
+  }
+
+  .before-after-divider {
+    left: var(--split);
+  }
+
+  /*
+   * Plays once, to show that the divider moves, and ends wherever the slider is
+   * set. Each part is animated by itself: animating --split would make the
+   * browser restyle every shape in both drawings on every frame.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .before-after-rough,
+    .before-after-finished,
+    .before-after-divider {
+      animation: 1.1s ease-out;
+    }
+
+    .before-after-rough {
+      animation-name: hide-rough;
+    }
+
+    .before-after-finished {
+      animation-name: show-finished;
+    }
+
+    .before-after-divider {
+      animation-name: move-divider;
+    }
+  }
+}
+
+@keyframes hide-rough {
+  from {
+    clip-path: inset(0 12% 0 0);
+  }
+}
+
+@keyframes show-finished {
+  from {
+    clip-path: inset(0 0 0 88%);
+  }
+}
+
+@keyframes move-divider {
+  from {
+    left: 88%;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(3.5rem);
+  }
 }

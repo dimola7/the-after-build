@@ -18,19 +18,25 @@ export function buildHomePageSections(privacyPageId: number): HomePageSection[] 
       heading: 'It worked in the demo. Then real users arrived.',
       intro: 'AI tools get you to a first version quickly. These are the parts that tend to break.',
       problems: [
-        { title: 'Logins', description: 'People get locked out, or see things they should not.' },
-        { title: 'Payments', description: 'Charges fail, or orders and payments do not match.' },
         {
-          title: 'Security holes',
-          description: 'Exposed keys and open databases put data at risk.',
+          title: 'Login session lost on refresh',
+          description: 'People get signed out, or see things they should not.',
         },
         {
-          title: 'Slow pages',
-          description: 'Screens that were quick with test data start to crawl.',
+          title: 'Payment taken, order missing',
+          description: 'Charges and orders stop matching, and customers notice first.',
         },
         {
-          title: 'Apps that will not deploy',
-          description: 'It runs in the builder and nowhere else.',
+          title: 'API key exposed in the browser',
+          description: 'Leaked keys and open databases put your users at risk.',
+        },
+        {
+          title: 'Page timed out while loading',
+          description: 'Screens that were quick with test data slow to a crawl.',
+        },
+        {
+          title: 'Deploy failed',
+          description: 'The app runs where it was made and nowhere else.',
         },
       ],
     },
@@ -54,8 +60,16 @@ export function buildHomePageSections(privacyPageId: number): HomePageSection[] 
       intro: 'Start with a health check, or tell us what you need.',
     },
     { blockType: 'proof', visible: true, heading: 'Recent work' },
-    { blockType: 'whoWeAre', visible: true, heading: 'Who we are' },
+    // Switched off until the team members have a bio.
+    { blockType: 'whoWeAre', visible: false, heading: 'Who we are' },
     { blockType: 'faq', visible: true, heading: 'Common questions' },
+    {
+      blockType: 'callToAction',
+      visible: true,
+      heading: 'Start with a health check',
+      intro: 'In one week you get a clear list of what to fix, and a fixed price for fixing it.',
+      primaryButton: { text: 'Get a health check', link: '#contact' },
+    },
     {
       blockType: 'contact',
       visible: true,

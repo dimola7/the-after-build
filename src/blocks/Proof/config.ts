@@ -1,7 +1,7 @@
 import type { Block } from 'payload'
 
 import { sectionLabels } from '@/blocks/sectionLabels'
-import { headingField, introField, visibleField } from '@/fields/section'
+import { headingField, introField, labelField, visibleField } from '@/fields/section'
 
 /** Shows published case studies. With none published, the website hides this section. */
 export const ProofBlock: Block = {
@@ -9,5 +9,5 @@ export const ProofBlock: Block = {
   interfaceName: 'ProofSection',
   labels: { singular: sectionLabels.proof, plural: sectionLabels.proof },
   admin: { disableBlockName: true },
-  fields: [visibleField, headingField, introField],
+  fields: [visibleField, labelField, headingField, introField],
 }

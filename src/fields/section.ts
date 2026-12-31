@@ -8,6 +8,17 @@ export const visibleField: CheckboxField = {
   defaultValue: true,
 }
 
+export const labelField: TextField = {
+  name: 'label',
+  label: 'Small label',
+  type: 'text',
+  maxLength: 30,
+  admin: {
+    description:
+      'Shown above the heading after an automatic number, like "01 / The problem". Leave empty to use the section name.',
+  },
+}
+
 export const headingField: TextField = {
   name: 'heading',
   type: 'text',

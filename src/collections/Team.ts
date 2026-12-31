@@ -3,14 +3,18 @@ import type { CollectionConfig } from 'payload'
 import { contentCollectionAccess } from '@/access/content'
 import { validateWebAddress } from '@/fields/link'
 import { orderField } from '@/fields/order'
+import { contentCollectionHooks } from '@/hooks/revalidateWebsite'
+import { previewHomePage } from '@/lib/previewUrl'
 
 export const Team: CollectionConfig = {
   slug: 'team',
   labels: { singular: 'Team member', plural: 'Team' },
   access: contentCollectionAccess,
+  hooks: contentCollectionHooks,
   versions: { drafts: true },
   defaultSort: 'order',
   admin: {
+    preview: previewHomePage,
     group: 'Content',
     useAsTitle: 'name',
     defaultColumns: ['name', 'role', 'order', '_status'],

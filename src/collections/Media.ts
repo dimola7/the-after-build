@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { contentCollectionAccess } from '@/access/content'
+import { contentCollectionHooks } from '@/hooks/revalidateWebsite'
 import { resizedCloudinaryUrl } from '@/lib/cloudinary'
 
 const ADMIN_THUMBNAIL_WIDTH = 320
@@ -10,6 +11,7 @@ export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Image', plural: 'Images' },
   access: contentCollectionAccess,
+  hooks: contentCollectionHooks,
   admin: {
     group: 'Content',
     useAsTitle: 'alt',

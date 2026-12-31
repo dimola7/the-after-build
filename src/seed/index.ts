@@ -22,6 +22,9 @@ function asPublished<Document extends object>(documents: Document[]) {
   return documents.map((document) => ({ ...document, _status: 'published' as const }))
 }
 
+// The seed runs outside Next.js. Payload adds to this object, so each call needs its own.
+const scriptContext = () => ({ skipRevalidation: true })
+
 async function seedCollection<Slug extends ListCollection>(
   payload: Payload,
   collection: Slug,
@@ -33,7 +36,7 @@ async function seedCollection<Slug extends ListCollection>(
     return
   }
   for (const document of documents) {
-    await payload.create({ collection, data: document })
+    await payload.create({ collection, data: document, context: scriptContext() })
   }
   payload.logger.info(`Added ${documents.length} ${collection}`)
 }
@@ -51,6 +54,7 @@ async function seedPrivacyNotice(payload: Payload): Promise<number> {
   const editorConfig = await editorConfigFactory.default({ config: payload.config })
   const page = await payload.create({
     collection: 'legal-pages',
+    context: scriptContext(),
     data: {
       title,
       slug,
@@ -68,7 +72,11 @@ async function seedSiteSettings(payload: Payload) {
     payload.logger.info('Skipped site settings: already filled in')
     return
   }
-  await payload.updateGlobal({ slug: 'site-settings', data: siteSettings })
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    data: siteSettings,
+    context: scriptContext(),
+  })
   payload.logger.info('Added site settings')
 }
 
@@ -80,6 +88,7 @@ async function seedHomePage(payload: Payload, privacyPageId: number) {
   }
   await payload.updateGlobal({
     slug: 'home-page',
+    context: scriptContext(),
     data: { sections: buildHomePageSections(privacyPageId), _status: 'published' },
   })
   payload.logger.info('Added the home page sections')

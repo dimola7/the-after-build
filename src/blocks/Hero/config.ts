@@ -1,7 +1,7 @@
 import type { Block } from 'payload'
 
 import { sectionLabels } from '@/blocks/sectionLabels'
-import { validateLink } from '@/fields/link'
+import { primaryButtonField } from '@/fields/button'
 import { visibleField } from '@/fields/section'
 
 export const HeroBlock: Block = {
@@ -22,20 +22,7 @@ export const HeroBlock: Block = {
       type: 'textarea',
       maxLength: 240,
     },
-    {
-      name: 'primaryButton',
-      type: 'group',
-      fields: [
-        { name: 'text', type: 'text', required: true, maxLength: 40 },
-        {
-          name: 'link',
-          type: 'text',
-          required: true,
-          validate: validateLink,
-          admin: { description: 'For example #contact, or a full https:// address.' },
-        },
-      ],
-    },
+    primaryButtonField,
     {
       name: 'smallPrint',
       label: 'Small line under the button',

@@ -2,14 +2,18 @@ import type { CollectionConfig } from 'payload'
 
 import { contentCollectionAccess } from '@/access/content'
 import { orderField } from '@/fields/order'
+import { contentCollectionHooks } from '@/hooks/revalidateWebsite'
+import { previewHomePage } from '@/lib/previewUrl'
 
 export const CaseStudies: CollectionConfig = {
   slug: 'case-studies',
   labels: { singular: 'Case study', plural: 'Case studies' },
   access: contentCollectionAccess,
+  hooks: contentCollectionHooks,
   versions: { drafts: true },
   defaultSort: 'order',
   admin: {
+    preview: previewHomePage,
     group: 'Content',
     useAsTitle: 'title',
     defaultColumns: ['title', 'clientType', 'isDemoProject', '_status'],
