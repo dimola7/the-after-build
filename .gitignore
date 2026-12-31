@@ -1,0 +1,25 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+out/
+build/
+.netlify/
+*.tsbuildinfo
+next-env.d.ts
+
+# Test output
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# Logs and system files
+*.log
+.DS_Store
