@@ -11,12 +11,24 @@
   --color-accent: var(--site-accent);
   --color-accent-strong: var(--site-accent-strong);
   --color-on-accent: var(--site-on-accent);
+  --color-warning: var(--site-warning);
+  --color-draft-surface: var(--site-draft-surface);
+  --color-draft-line: var(--site-draft-line);
+  --color-draft-ink: var(--site-draft-ink);
 
   --font-heading: var(--site-font-heading);
   --font-body: var(--site-font-body);
+  --font-mono: var(--site-font-mono);
 
   --radius-control: var(--site-radius-control);
   --radius-card: var(--site-radius-card);
+}
+
+/* Registered as a percentage so the browser can animate it. */
+@property --split {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
 }
 
 @layer base {
@@ -70,5 +82,34 @@
     a {
       @apply underline underline-offset-4 hover:text-accent;
     }
+  }
+
+  /*
+   * The hero's before/after picture. --split is where the divider sits: the
+   * rough screen shows to its left and the finished screen to its right.
+   */
+  .before-after {
+    animation: reveal-finished 1.1s ease-out;
+  }
+
+  .before-after-rough {
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  }
+
+  .before-after-finished {
+    clip-path: inset(0 0 0 var(--split));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .before-after {
+      animation: none;
+    }
+  }
+}
+
+/* Plays once, to show that the divider moves. It ends wherever the slider is set. */
+@keyframes reveal-finished {
+  from {
+    --split: 88%;
   }
 }
